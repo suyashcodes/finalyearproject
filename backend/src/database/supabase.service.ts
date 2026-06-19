@@ -47,4 +47,8 @@ export class SupabaseService {
 
     return publicUrlData.publicUrl;
   }
+
+  getClient(): SupabaseClient {
+    return this.supabase;
+  }
 }
