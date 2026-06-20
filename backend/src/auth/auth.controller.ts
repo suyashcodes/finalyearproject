@@ -51,7 +51,7 @@ export class AuthController {
   @Put('profile')
   async updateProfile(
     @Request() req: any,
-    @Body() body: { name?: string; department?: string; year?: number; skills?: string[] },
+    @Body() body: { name?: string; role?: string; department?: string; year?: number; skills?: string[] },
   ) {
     const userId = req.user.id;
 
@@ -59,6 +59,13 @@ export class AuthController {
       await this.db.query(
         'UPDATE "User" SET name = $1, "updatedAt" = NOW() WHERE id = $2',
         [body.name, userId]
+      );
+    }
+
+    if (body.role && (body.role === 'STUDENT' || body.role === 'FACULTY')) {
+      await this.db.query(
+        'UPDATE "User" SET role = $1::"Role", "updatedAt" = NOW() WHERE id = $2',
+        [body.role, userId]
       );
     }
 

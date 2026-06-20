@@ -9,6 +9,7 @@ import {
   BookOpen, 
   BarChart2, 
   MessageSquare, 
+  MessageCircle,
   Award, 
   User, 
   LogOut, 
@@ -56,6 +57,7 @@ export default function LayoutShell({ children }: { children: React.ReactNode })
     switch (pathname) {
       case '/dashboard': return 'Dashboard';
       case '/resources': return 'Resources';
+      case '/discussion': return 'Campus Threads';
       case '/resume': return 'Resume Analyzer';
       case '/interview': return 'Diaries Feed';
       case '/mock': return 'Mock Interviews';
@@ -67,6 +69,7 @@ export default function LayoutShell({ children }: { children: React.ReactNode })
   const navItems = [
     { name: 'Dashboard', href: '/dashboard', icon: Compass, description: 'Dashboard & status check' },
     { name: 'Resource Discovery', href: '/resources', icon: BookOpen, description: 'Study notes & search' },
+    { name: 'Campus Threads', href: '/discussion', icon: MessageCircle, description: 'Q&A forum & connections' },
     { name: 'Resume Analyzer', href: '/resume', icon: BarChart2, description: 'CV analysis & rating' },
     { name: 'Placement Diaries', href: '/interview', icon: MessageSquare, description: 'Shared interview logs' },
     { name: 'Mock Interviews', href: '/mock', icon: Award, description: 'Interview prep practice' },

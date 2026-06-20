@@ -9,6 +9,7 @@ export default function ProfilePage() {
   const { user, refreshProfile } = useAuth();
   const [formData, setFormData] = useState({
     name: '',
+    role: 'STUDENT',
     department: '',
     year: 1,
     skills: '',
@@ -31,6 +32,7 @@ export default function ProfilePage() {
     if (user) {
       setFormData({
         name: user.name,
+        role: user.role || 'STUDENT',
         department: user.profile?.department || 'Computer Science & Engineering',
         year: user.profile?.year || 1,
         skills: user.profile?.skills ? user.profile.skills.join(', ') : '',
@@ -51,6 +53,7 @@ export default function ProfilePage() {
 
       await API.put('/auth/profile', {
         name: formData.name,
+        role: formData.role,
         department: formData.department,
         year: Number(formData.year),
         skills: skillsArray,
@@ -104,7 +107,7 @@ export default function ProfilePage() {
 
         <form onSubmit={handleSubmit} className="space-y-4 font-semibold text-slate-500 dark:text-slate-400">
           <div>
-            <label className="block text-[9px] font-extrabold uppercase tracking-wider text-slate-450 mb-1">
+            <label className="block text-[9px] font-extrabold uppercase tracking-wider text-slate-455 mb-1">
               Full Name
             </label>
             <input
@@ -117,7 +120,7 @@ export default function ProfilePage() {
           </div>
 
           <div>
-            <label className="block text-[9px] font-extrabold uppercase tracking-wider text-slate-450 mb-1">
+            <label className="block text-[9px] font-extrabold uppercase tracking-wider text-slate-455 mb-1">
               Email Address (Read-only)
             </label>
             <input
@@ -128,9 +131,23 @@ export default function ProfilePage() {
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-[9px] font-extrabold uppercase tracking-wider text-slate-450 mb-1">
+              <label className="block text-[9px] font-extrabold uppercase tracking-wider text-slate-455 mb-1">
+                User Role
+              </label>
+              <select
+                className="w-full rounded-lg border border-slate-200 dark:border-slate-850 px-2.5 py-2 text-xs font-medium bg-white dark:bg-[#1f2937] text-slate-900 dark:text-slate-100 focus:border-indigo-500 focus:outline-none transition"
+                value={formData.role}
+                onChange={(e) => setFormData({ ...formData, role: e.target.value })}
+              >
+                <option value="STUDENT">Student</option>
+                <option value="FACULTY">Faculty Member</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-[9px] font-extrabold uppercase tracking-wider text-slate-455 mb-1">
                 Department
               </label>
               <select
@@ -147,17 +164,18 @@ export default function ProfilePage() {
             </div>
 
             <div>
-              <label className="block text-[9px] font-extrabold uppercase tracking-wider text-slate-450 mb-1">
-                Study Year
+              <label className="block text-[9px] font-extrabold uppercase tracking-wider text-slate-455 mb-1">
+                Study Year (Students)
               </label>
               <select
-                className="w-full rounded-lg border border-slate-200 dark:border-slate-850 px-2.5 py-2 text-xs font-medium bg-white dark:bg-[#1f2937] text-slate-900 dark:text-slate-100 focus:border-indigo-500 focus:outline-none transition"
+                disabled={formData.role === 'FACULTY'}
+                className="w-full rounded-lg border border-slate-200 dark:border-slate-850 px-2.5 py-2 text-xs font-medium bg-white dark:bg-[#1f2937] text-slate-900 dark:text-slate-100 focus:border-indigo-500 focus:outline-none transition disabled:opacity-50 disabled:cursor-not-allowed"
                 value={formData.year}
                 onChange={(e) => setFormData({ ...formData, year: Number(e.target.value) })}
               >
                 {[1, 2, 3, 4].map((y) => (
                   <option key={y} value={y}>
-                    Year {y} Student
+                    Year {y}
                   </option>
                 ))}
               </select>

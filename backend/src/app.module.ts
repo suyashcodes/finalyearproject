@@ -10,6 +10,7 @@ import { ResumeModule } from './resume/resume.module';
 import { InterviewModule } from './interview/interview.module';
 import { MockInterviewModule } from './mock-interview/mock-interview.module';
 import { DashboardModule } from './dashboard/dashboard.module';
+import { DiscussionModule } from './discussion/discussion.module';
 
 @Module({
   imports: [
@@ -22,6 +23,7 @@ import { DashboardModule } from './dashboard/dashboard.module';
     InterviewModule,
     MockInterviewModule,
     DashboardModule,
+    DiscussionModule,
   ],
   controllers: [AppController],
   providers: [AppService],

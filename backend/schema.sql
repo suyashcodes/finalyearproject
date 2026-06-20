@@ -3,10 +3,13 @@ CREATE EXTENSION IF NOT EXISTS vector;
 
 -- Create Enums if they do not exist
 DO $$ BEGIN
-  CREATE TYPE "Role" AS ENUM ('STUDENT', 'ADMIN');
+  CREATE TYPE "Role" AS ENUM ('STUDENT', 'ADMIN', 'FACULTY');
 EXCEPTION
   WHEN duplicate_object THEN null;
 END $$;
+
+ALTER TYPE "Role" ADD VALUE IF NOT EXISTS 'FACULTY';
+
 
 DO $$ BEGIN
   CREATE TYPE "Difficulty" AS ENUM ('EASY', 'MEDIUM', 'HARD');
@@ -148,3 +151,32 @@ CREATE TABLE IF NOT EXISTS "SearchHistory" (
   "queryType" TEXT NOT NULL,
   "createdAt" TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
+
+-- Connections / Followers Table
+CREATE TABLE IF NOT EXISTS "Follow" (
+  "id" TEXT PRIMARY KEY,
+  "followerId" TEXT NOT NULL REFERENCES "User"("id") ON DELETE CASCADE,
+  "followingId" TEXT NOT NULL REFERENCES "User"("id") ON DELETE CASCADE,
+  "createdAt" TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE("followerId", "followingId")
+);
+
+-- Discussion Threads Table
+CREATE TABLE IF NOT EXISTS "Thread" (
+  "id" TEXT PRIMARY KEY,
+  "authorId" TEXT NOT NULL REFERENCES "User"("id") ON DELETE CASCADE,
+  "parentId" TEXT REFERENCES "Thread"("id") ON DELETE CASCADE,
+  "title" TEXT,
+  "content" TEXT NOT NULL,
+  "isAnonymous" BOOLEAN DEFAULT FALSE,
+  "category" TEXT DEFAULT 'GENERAL',
+  "createdAt" TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+  "updatedAt" TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Indexes for performance
+CREATE INDEX IF NOT EXISTS "idx_thread_parent" ON "Thread"("parentId");
+CREATE INDEX IF NOT EXISTS "idx_thread_author" ON "Thread"("authorId");
+CREATE INDEX IF NOT EXISTS "idx_follow_follower" ON "Follow"("followerId");
+CREATE INDEX IF NOT EXISTS "idx_follow_following" ON "Follow"("followingId");
+
