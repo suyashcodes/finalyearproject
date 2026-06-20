@@ -26,7 +26,7 @@ export class JwtAuthGuard implements CanActivate {
       const { data: { user }, error } = await this.supabaseService.getClient().auth.getUser(token);
       
       if (error || !user) {
-        throw new UnauthorizedException(`Invalid token: ${error?.message || 'User details not found'}`);
+        throw new UnauthorizedException(`Supabase auth failed: ${error?.message || 'User details not found'}`);
       }
 
       const userId = user.id;
@@ -43,7 +43,9 @@ export class JwtAuthGuard implements CanActivate {
       return true;
     } catch (err: any) {
       console.error('Error verifying token in JwtAuthGuard:', err);
-      throw new UnauthorizedException(err.message || 'Token verification failed');
+      // Propagate the specific inner error message so it is visible in the client console/network response
+      const specificError = err.response?.message || err.message || String(err);
+      throw new UnauthorizedException(`Token verification failed: ${specificError}`);
     }
   }
 }
