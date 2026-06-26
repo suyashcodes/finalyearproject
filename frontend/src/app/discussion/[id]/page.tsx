@@ -239,8 +239,9 @@ export default function ThreadDetail() {
             <div className="flex items-center space-x-2">
               {!node.isAnonymous && !isOwnNode && (
                 <button
+                  disabled={followMutation.isPending}
                   onClick={() => node.authorId && followMutation.mutate(node.authorId)}
-                  className={`inline-flex items-center gap-0.5 px-2 py-0.5 rounded text-[8px] font-extrabold uppercase tracking-wide transition ${
+                  className={`inline-flex items-center gap-0.5 px-2 py-0.5 rounded text-[8px] font-extrabold uppercase tracking-wide transition disabled:opacity-50 ${
                     node.isFollowingAuthor
                       ? 'bg-slate-100 text-indigo-600 border border-slate-200 dark:bg-slate-850 dark:border-slate-800 dark:text-indigo-400'
                       : 'bg-indigo-600 text-white hover:bg-indigo-700'
@@ -315,8 +316,9 @@ export default function ThreadDetail() {
 
           {!thread.isAnonymous && !isOwnRoot && (
             <button
+              disabled={followMutation.isPending}
               onClick={() => thread.authorId && followMutation.mutate(thread.authorId)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[9px] font-extrabold uppercase tracking-widest transition border ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[9px] font-extrabold uppercase tracking-widest transition border disabled:opacity-50 ${
                 thread.isFollowingAuthor
                   ? 'bg-slate-50 border-slate-250 text-indigo-600 dark:bg-slate-900 dark:border-slate-800 dark:text-indigo-400'
                   : 'bg-indigo-600 hover:bg-indigo-700 text-white border-transparent'

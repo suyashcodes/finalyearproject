@@ -292,13 +292,15 @@ export default function DiscussionBoard() {
                     {/* Follow connection trigger (hide for own threads or anonymous threads) */}
                     {!thread.isAnonymous && !isOwnThread && (
                       <button
+                        disabled={followMutation.isPending}
                         onClick={(e) => {
                           e.preventDefault();
+                          e.stopPropagation();
                           if (thread.authorId) {
                             followMutation.mutate(thread.authorId);
                           }
                         }}
-                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[9px] font-extrabold uppercase tracking-wider transition ${
+                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[9px] font-extrabold uppercase tracking-wider transition disabled:opacity-50 ${
                           thread.isFollowingAuthor
                             ? 'bg-slate-100 hover:bg-rose-50 text-indigo-600 hover:text-rose-600 border border-slate-200 hover:border-rose-200 dark:bg-slate-850 dark:border-slate-800 dark:hover:bg-rose-950/20 dark:text-indigo-400 dark:hover:text-rose-400'
                             : 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-3xs'
