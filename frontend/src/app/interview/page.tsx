@@ -253,7 +253,7 @@ export default function InterviewExperiences() {
                   <Award className="h-4 w-4 text-slate-400" />
                   <span>Questions Asked</span>
                 </h3>
-                <div className="rounded-xl bg-slate-905 dark:bg-slate-900 text-slate-200 dark:text-slate-300 p-4 border border-slate-800 text-[11px] leading-relaxed font-mono whitespace-pre-line">
+                <div className="rounded-xl bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-300 p-4 border border-slate-200 dark:border-slate-800 text-[11px] leading-relaxed font-mono whitespace-pre-line">
                   {detail.questionsAsked}
                 </div>
               </div>

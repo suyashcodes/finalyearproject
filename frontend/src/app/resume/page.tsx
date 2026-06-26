@@ -29,6 +29,7 @@ interface ResumeAnalysis {
   suggestions: string;
   roleMatching: Record<string, number>;
   score: number;
+  resumeUrl?: string;
 }
 
 export default function ResumeAnalyzer() {
@@ -199,13 +200,25 @@ export default function ResumeAnalyzer() {
                 </div>
               </div>
 
-              <button
-                onClick={() => queryClient.setQueryData(['resume-analysis'], null)}
-                className="mt-3.5 inline-flex items-center space-x-1 text-[10px] font-extrabold text-indigo-600 dark:text-indigo-400 hover:underline transition"
-              >
-                <RefreshCw className="h-3 w-3" />
-                <span>Re-upload CV</span>
-              </button>
+              <div className="mt-3.5 flex flex-col items-center space-y-2">
+                {analysis.resumeUrl && (
+                  <a
+                    href={analysis.resumeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center rounded bg-indigo-50 dark:bg-indigo-950/20 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 border border-indigo-100/30 hover:bg-indigo-100 dark:hover:bg-indigo-900/40 transition"
+                  >
+                    <FileText className="mr-1 h-3 w-3" /> View Uploaded Resume
+                  </a>
+                )}
+                <button
+                  onClick={() => queryClient.setQueryData(['resume-analysis'], null)}
+                  className="inline-flex items-center space-x-1 text-[10px] font-extrabold text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition"
+                >
+                  <RefreshCw className="h-3 w-3" />
+                  <span>Re-upload CV</span>
+                </button>
+              </div>
             </div>
 
             {/* Role alignment graphs */}

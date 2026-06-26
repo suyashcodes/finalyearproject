@@ -57,13 +57,13 @@ export class ResourcesController {
   }
 
   @Get()
-  getResources(@Query('isPlacement') isPlacement?: string) {
-    return this.resourcesService.getAllResources(isPlacement === 'true');
+  getResources(@Request() req: any) {
+    return this.resourcesService.getAllResources(req.user.id);
   }
 
   @Get('search')
-  searchResources(@Request() req: any, @Query('q') query: string, @Query('isPlacement') isPlacement?: string) {
-    return this.resourcesService.semanticSearch(req.user.id, query || '', isPlacement === 'true');
+  searchResources(@Request() req: any, @Query('q') query: string) {
+    return this.resourcesService.semanticSearch(req.user.id, query || '');
   }
 
   @Post(':id/bookmark')

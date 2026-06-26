@@ -34,11 +34,12 @@ interface Resource {
   relevanceScore?: number;
   matchedChunk?: string;
   uploadedBy: { name: string };
+  isBookmarked?: boolean;
 }
 
 export default function Resources() {
   const queryClient = useQueryClient();
-  const [tab, setTab] = useState<'academic' | 'placement' | 'bookmarks'>('academic');
+  const [tab, setTab] = useState<'all' | 'bookmarks'>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearching, setIsSearching] = useState(false);
   const [showUploadModal, setShowUploadModal] = useState(false);
@@ -69,16 +70,11 @@ export default function Resources() {
         const res = await API.get('/resources/search', {
           params: {
             q: searchQuery,
-            isPlacement: tab === 'placement',
           },
         });
         return res.data;
       }
-      const res = await API.get('/resources', {
-        params: {
-          isPlacement: tab === 'placement',
-        },
-      });
+      const res = await API.get('/resources');
       return res.data;
     },
   });
@@ -128,7 +124,7 @@ export default function Resources() {
       formData.append('semester', uploadForm.semester);
       formData.append('tags', uploadForm.tags);
       formData.append('fileType', uploadForm.fileType);
-      formData.append('isPlacement', tab === 'placement' ? 'true' : 'false');
+      formData.append('isPlacement', 'false');
       
       if (uploadForm.fileType === 'LINK') {
         formData.append('fileUrl', uploadForm.fileUrl);
@@ -185,7 +181,7 @@ export default function Resources() {
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white dark:bg-[#111827] p-2.5 rounded-xl border border-slate-200/60 dark:border-slate-850/80 shadow-2xs">
         {/* Modern tabs */}
         <div className="flex space-x-1 bg-slate-50 dark:bg-slate-900/60 p-0.5 rounded-lg w-fit border border-slate-100 dark:border-slate-850">
-          {(['academic', 'placement', 'bookmarks'] as const).map((t) => (
+          {(['all', 'bookmarks'] as const).map((t) => (
             <button
               key={t}
               onClick={() => {
@@ -283,7 +279,7 @@ export default function Resources() {
                       onClick={() => bookmarkMutation.mutate(res.id)}
                       className="text-slate-350 hover:text-indigo-600 transition"
                     >
-                      <Bookmark className={`h-4 w-4 ${tab === 'bookmarks' ? 'fill-indigo-600 text-indigo-600' : ''}`} />
+                      <Bookmark className={`h-4 w-4 ${res.isBookmarked || tab === 'bookmarks' ? 'fill-indigo-600 text-indigo-600' : ''}`} />
                     </button>
                   </div>
                 </div>
@@ -299,7 +295,7 @@ export default function Resources() {
                       <Info className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
                       <span>Document Key Summary</span>
                     </p>
-                    <p className="text-slate-600 dark:text-slate-450 leading-relaxed italic">{res.summary}</p>
+                    <p className="text-slate-600 dark:text-slate-450 leading-relaxed italic line-clamp-4">{res.summary.replace(/\*\*/g, '').replace(/\*/g, '')}</p>
                   </div>
                 )}
 

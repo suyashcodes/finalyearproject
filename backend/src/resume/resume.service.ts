@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { DatabaseService } from '../database/database.service';
 import { GeminiService } from '../ai/gemini.service';
+import { SupabaseService } from '../database/supabase.service';
 import { PDFParse } from 'pdf-parse';
 import { randomUUID } from 'crypto';
 
@@ -26,6 +27,7 @@ export class ResumeService {
   constructor(
     private db: DatabaseService,
     private geminiService: GeminiService,
+    private supabaseService: SupabaseService,
   ) {}
 
   async analyzeResume(userId: string, file: Express.Multer.File) {
@@ -59,6 +61,22 @@ export class ResumeService {
 
     if (!textContent || textContent.trim().length < 50) {
       throw new Error('Resume file seems to be empty or contains insufficient text.');
+    }
+
+    let fileUrl = '';
+    try {
+      const fileExt = file.mimetype === 'application/pdf' ? 'pdf' : (file.originalname?.split('.').pop() || 'bin');
+      const fileName = `resume-${Date.now()}-${Math.round(Math.random() * 1e9)}.${fileExt}`;
+      const filePath = `resumes/${userId}/${fileName}`;
+
+      fileUrl = await this.supabaseService.uploadFile(
+        'buck',
+        filePath,
+        buffer,
+        file.mimetype || 'application/pdf'
+      );
+    } catch (err) {
+      console.error('Failed to upload resume to Supabase:', err);
     }
 
     // Call Gemini 1.5 Flash in JSON mode
@@ -111,6 +129,13 @@ export class ResumeService {
       );
     }
 
+    if (fileUrl) {
+      await this.db.query(
+        'UPDATE "StudentProfile" SET "resumeUrl" = $1, "updatedAt" = NOW() WHERE "userId" = $2',
+        [fileUrl, userId]
+      );
+    }
+
     // Save resume analysis report (unique per student)
     const analysisId = randomUUID();
     const query = `
@@ -156,6 +181,14 @@ export class ResumeService {
     if (!analysis) {
       throw new NotFoundException('No resume analysis report found for this student. Please upload your resume first.');
     }
+    
+    // Fetch resumeUrl from StudentProfile
+    const profileRes = await this.db.query(
+      'SELECT "resumeUrl" FROM "StudentProfile" WHERE "userId" = $1',
+      [userId]
+    );
+    analysis.resumeUrl = profileRes.rows[0]?.resumeUrl || null;
+    
     return analysis;
   }
 }

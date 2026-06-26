@@ -72,7 +72,7 @@ export class ResourcesService {
       const filePath = `resources/${userId}/${fileName}`;
 
       fileUrl = await this.supabaseService.uploadFile(
-        'edulink',
+        'buck',
         filePath,
         buffer,
         file.mimetype || 'application/octet-stream'
@@ -96,8 +96,8 @@ export class ResourcesService {
     let summary = '';
     try {
       summary = await this.geminiService.generateText(
-        `Please summarize the following educational material. Provide a concise, clear, student-friendly explanation of the key concepts covered.\n\nMaterial Title: ${data.title}\nDescription: ${data.description}\n\nFull Text Content:\n${textContent.slice(0, 8000)}`,
-        'You are an expert academic advisor and summarizer.',
+        `Please provide a short, plain-text summary (maximum 4 sentences) of the following educational material. Provide a concise, clear, student-friendly explanation of the key concepts covered. Do NOT use any markdown formatting (no bold, no asterisks).\n\nMaterial Title: ${data.title}\nDescription: ${data.description}\n\nFull Text Content:\n${textContent.slice(0, 8000)}`,
+        'You are an expert academic advisor and summarizer. You output plain text only, no markdown formatting.',
       );
     } catch (e) {
       summary = 'Summary generation failed. ' + data.description;
@@ -153,25 +153,26 @@ export class ResourcesService {
     return resource;
   }
 
-  async getAllResources(isPlacement = false) {
+  async getAllResources(userId: string) {
     const res = await this.db.query(
-      `SELECT r.*, json_build_object('name', u.name, 'email', u.email) as "uploadedBy"
+      `SELECT r.*, 
+         json_build_object('name', u.name, 'email', u.email) as "uploadedBy",
+         EXISTS(SELECT 1 FROM "Bookmark" b WHERE b."resourceId" = r.id AND b."studentId" = $1) as "isBookmarked"
        FROM "Resource" r
        LEFT JOIN "User" u ON r."uploadedById" = u.id
-       WHERE r."isPlacement" = $1
        ORDER BY r."createdAt" DESC`,
-      [isPlacement]
+      [userId]
     );
     return res.rows;
   }
 
-  async semanticSearch(userId: string, query: string, isPlacement = false) {
+  async semanticSearch(userId: string, query: string) {
     // Save search history
     const historyId = randomUUID();
     await this.db.query(
       `INSERT INTO "SearchHistory" (id, "studentId", query, "queryType", "createdAt") 
        VALUES ($1, $2, $3, $4, NOW())`,
-      [historyId, userId, query, isPlacement ? 'PLACEMENT' : 'RESOURCE']
+      [historyId, userId, query, 'RESOURCE']
     );
 
     // Generate query embedding
@@ -183,10 +184,9 @@ export class ResourcesService {
       `SELECT c.id, c."resourceId", c.content, (c.embedding <=> $1::vector) as distance
        FROM "ResourceChunk" c
        INNER JOIN "Resource" r ON c."resourceId" = r.id
-       WHERE r."isPlacement" = $2
        ORDER BY distance ASC
        LIMIT 10`,
-      [vectorStr, isPlacement]
+      [vectorStr]
     );
 
     if (rawChunks.rows.length === 0) {
@@ -206,11 +206,13 @@ export class ResourcesService {
     if (resourceIds.length === 0) return [];
 
     const resourcesRes = await this.db.query(
-      `SELECT r.*, json_build_object('name', u.name, 'email', u.email) as "uploadedBy"
+      `SELECT r.*, 
+         json_build_object('name', u.name, 'email', u.email) as "uploadedBy",
+         EXISTS(SELECT 1 FROM "Bookmark" b WHERE b."resourceId" = r.id AND b."studentId" = $1) as "isBookmarked"
        FROM "Resource" r
        LEFT JOIN "User" u ON r."uploadedById" = u.id
-       WHERE r.id = ANY($1)`,
-      [resourceIds]
+       WHERE r.id = ANY($2)`,
+      [userId, resourceIds]
     );
 
     return resourcesRes.rows.map((res: any) => ({
