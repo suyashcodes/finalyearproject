@@ -104,30 +104,58 @@ export default function LayoutShell({ children }: { children: React.ReactNode })
   if (!user) {
     return (
       <div className="min-h-screen flex flex-col bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-200">
-        <header className="sticky top-0 z-40 border-b border-slate-100 dark:border-slate-900 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md">
-          <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6">
-            <Link href="/" className="flex items-center space-x-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 shadow-sm">
-                <GraduationCap className="h-4.5 w-4.5 text-white" />
-              </div>
-              <span className="text-lg font-bold tracking-tight">
-                Edu<span className="text-indigo-600">Link</span>
-              </span>
+        <header className="sticky top-0 z-40 border-b border-slate-100 dark:border-slate-900 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md">
+          <div className="mx-auto flex h-16 md:h-20 max-w-7xl items-center justify-between px-4 sm:px-6">
+            <Link href="/" className="flex items-center">
+              <img 
+                src="/dit-logo1.png" 
+                alt="Dr. D. Y. Patil Institute of Technology" 
+                className="h-10 sm:h-12 md:h-14 w-auto object-contain bg-white rounded p-0.5" 
+              />
             </Link>
+            
+            {/* Center: Guest links */}
+            <div className="hidden md:flex items-center space-x-4">
+              <a
+                href="https://engg.dypvp.edu.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs font-bold text-slate-600 hover:text-red-750 transition"
+              >
+                Institute Web
+              </a>
+              <a
+                href="https://engg.dypdpuerp.in/Login.aspx"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs font-bold text-slate-600 hover:text-red-750 transition"
+              >
+                ERP Portal
+              </a>
+              <a
+                href="https://engg.dypvp.edu.in/syllabus.aspx"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs font-bold text-slate-600 hover:text-red-750 transition"
+              >
+                Syllabus
+              </a>
+            </div>
+
             <div className="flex items-center space-x-4">
               <button
                 onClick={toggleTheme}
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-450 hover:bg-slate-50 dark:hover:bg-slate-900 transition"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-450 hover:bg-slate-50 dark:hover:bg-slate-900 transition"
                 title="Toggle Theme"
               >
-                {theme === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+                {theme === 'light' ? <Moon className="h-4.5 w-4.5" /> : <Sun className="h-4.5 w-4.5" />}
               </button>
-              <Link href="/login" className="text-xs font-bold text-slate-655 dark:text-slate-400 hover:text-slate-955 transition">
+              <Link href="/login" className="text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-955 transition">
                 Sign In
               </Link>
               <Link
                 href="/register"
-                className="rounded-lg bg-indigo-600 hover:bg-indigo-700 px-3.5 py-1.5 text-xs font-bold text-white shadow-xs transition"
+                className="rounded-lg bg-red-700 hover:bg-red-800 px-3.5 py-1.5 text-xs font-bold text-white shadow-xs transition"
               >
                 Register
               </Link>
@@ -141,24 +169,96 @@ export default function LayoutShell({ children }: { children: React.ReactNode })
 
   // 2. Authenticated Dashboard Layout
   return (
-    <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] flex transition-colors duration-250">
+    <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] flex flex-col transition-colors duration-250">
       
-      {/* DESKTOP SIDEBAR */}
-      <aside className="hidden md:flex md:w-60 md:flex-col md:fixed md:inset-y-0 z-30 bg-white dark:bg-[#0c1322] text-slate-600 dark:text-slate-400 border-r border-slate-200/80 dark:border-slate-900 shadow-xs">
-        {/* Brand Logo */}
-        <div className="flex h-14 items-center px-5 border-b border-slate-200/80 dark:border-slate-900 bg-slate-50 dark:bg-slate-950/20">
-          <Link href="/dashboard" className="flex items-center space-x-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 shadow-sm shadow-indigo-500/10 transition hover:scale-105">
-              <GraduationCap className="h-4.5 w-4.5 text-white" />
-            </div>
-            <span className="text-base font-extrabold tracking-wider text-slate-900 dark:text-white">
-              EDU<span className="text-indigo-550 dark:text-indigo-400">LINK</span>
-            </span>
-          </Link>
-        </div>
+      {/* TOP NAVBAR */}
+      <header className="sticky top-0 z-45 border-b border-slate-200/60 dark:border-slate-900 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md">
+        <div className="mx-auto flex h-16 md:h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          
+          {/* Left: Mobile Menu & Logo */}
+          <div className="flex items-center space-x-3">
+            <button
+              onClick={() => setMobileMenuOpen(true)}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 text-slate-655 hover:bg-slate-55 dark:hover:bg-slate-900 md:hidden transition"
+              title="Open Navigation Menu"
+            >
+              <Menu className="h-5 w-5" />
+            </button>
+            <Link href="/dashboard" className="flex items-center">
+              <img 
+                src="/dit-logo1.png" 
+                alt="Dr. D. Y. Patil Institute of Technology" 
+                className="h-10 sm:h-12 md:h-14 w-auto object-contain bg-white rounded p-0.5" 
+              />
+            </Link>
+          </div>
 
-        {/* Links */}
-        <nav className="flex-1 space-y-1 px-3 py-4 overflow-y-auto">
+          {/* Right: Desktop Navigation Buttons */}
+          <nav className="hidden md:flex items-center space-x-1 lg:space-x-2">
+            <a
+              href="https://engg.dypvp.edu.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center space-x-1 rounded-lg px-2.5 py-2 text-xs font-bold text-slate-600 dark:text-slate-350 hover:bg-slate-100 dark:hover:bg-slate-900/60 hover:text-slate-900 dark:hover:text-white transition"
+            >
+              <span>Institute Web</span>
+            </a>
+            <a
+              href="https://engg.dypdpuerp.in/Login.aspx"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center space-x-1 rounded-lg px-3 py-2 text-xs font-bold text-slate-600 dark:text-slate-350 hover:bg-slate-100 dark:hover:bg-slate-900/60 hover:text-slate-900 dark:hover:text-white transition"
+            >
+              <span>ERP Portal</span>
+            </a>
+            <a
+              href="https://engg.dypvp.edu.in/syllabus.aspx"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center space-x-1 rounded-lg px-3 py-2 text-xs font-bold text-slate-600 dark:text-slate-350 hover:bg-slate-100 dark:hover:bg-slate-900/60 hover:text-slate-900 dark:hover:text-white transition"
+            >
+              <span>Syllabus</span>
+            </a>
+            <a
+              href="https://engg.dypvp.edu.in/Acadmic-Calender.aspx"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center space-x-1 rounded-lg px-3 py-2 text-xs font-bold text-slate-600 dark:text-slate-350 hover:bg-slate-100 dark:hover:bg-slate-900/60 hover:text-slate-900 dark:hover:text-white transition"
+            >
+              <span>Academic Calendar</span>
+            </a>
+            <a
+              href="https://engg.dypvp.edu.in/about-t-and-p.aspx"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center space-x-1 rounded-lg px-3 py-2 text-xs font-bold text-slate-600 dark:text-slate-350 hover:bg-slate-100 dark:hover:bg-slate-900/60 hover:text-slate-900 dark:hover:text-white transition"
+            >
+              <span>T&P</span>
+            </a>
+            <a
+              href="https://dpuunitech.org/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center space-x-1 rounded-lg px-3 py-2 text-xs font-bold text-slate-600 dark:text-slate-350 hover:bg-slate-100 dark:hover:bg-slate-900/60 hover:text-slate-900 dark:hover:text-white transition"
+            >
+              <span>Incubation</span>
+            </a>
+            <Link
+              href="/dashboard"
+              className="flex items-center space-x-1 rounded-lg px-3 py-2 text-xs font-bold bg-red-700 text-white shadow-sm hover:bg-red-800 transition"
+            >
+              <span>DIT Prep</span>
+            </Link>
+          </nav>
+
+        </div>
+      </header>
+
+      {/* FLOATING SIDEBAR (Desktop Only) */}
+      <aside className="hidden md:flex md:w-60 md:flex-col fixed left-4 top-24 bottom-4 z-30 bg-white dark:bg-[#0c1322] border border-slate-200/80 dark:border-slate-900 rounded-2xl shadow-md p-4 transition-colors duration-250">
+        
+        {/* Navigation Links */}
+        <nav className="flex-1 space-y-1.5 overflow-y-auto pr-1">
           {navItems.map((item) => {
             const isActive = pathname === item.href;
             const Icon = item.icon;
@@ -166,16 +266,16 @@ export default function LayoutShell({ children }: { children: React.ReactNode })
               <Link
                 key={item.name}
                 href={item.href}
-                className={`group flex items-center space-x-3 rounded-lg px-3 py-2 text-xs font-bold transition-all duration-200 ease-out hover:translate-x-1.5 ${
+                className={`group flex items-center space-x-3 rounded-xl px-3 py-2 text-xs font-bold transition-all duration-200 ease-out hover:translate-x-1 ${
                   isActive
-                    ? 'bg-indigo-600 text-white shadow-xs'
-                    : 'hover:bg-slate-100 dark:hover:bg-slate-900/60 hover:text-slate-900 dark:hover:text-white'
+                    ? 'bg-red-700 text-white shadow-sm shadow-red-500/10'
+                    : 'hover:bg-slate-100 dark:hover:bg-slate-900/60 hover:text-slate-900 dark:hover:text-white text-slate-655 dark:text-slate-400'
                 }`}
               >
-                <Icon className={`h-4.5 w-4.5 shrink-0 ${isActive ? 'text-white' : 'text-slate-500 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white'}`} />
+                <Icon className={`h-4.5 w-4.5 shrink-0 ${isActive ? 'text-white' : 'text-slate-500 dark:text-slate-450 group-hover:text-slate-900 dark:group-hover:text-white'}`} />
                 <div className="flex flex-col">
                   <span className="leading-tight">{item.name}</span>
-                  <span className={`text-[9px] ${isActive ? 'text-indigo-200' : 'text-slate-450 dark:text-slate-550 group-hover:text-slate-600 dark:group-hover:text-slate-450'} font-normal mt-0.5`}>
+                  <span className={`text-[9px] ${isActive ? 'text-red-200' : 'text-slate-450 dark:text-slate-550 group-hover:text-slate-600 dark:group-hover:text-slate-450'} font-normal mt-0.5`}>
                     {item.description}
                   </span>
                 </div>
@@ -184,20 +284,20 @@ export default function LayoutShell({ children }: { children: React.ReactNode })
           })}
         </nav>
 
-        {/* User Badge bottom */}
-        <div className="p-3 border-t border-slate-200 dark:border-slate-900 bg-slate-50 dark:bg-slate-950/10">
-          <div className="flex items-center space-x-2.5 p-2 rounded-lg bg-white dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800/25 mb-2.5 shadow-3xs hover:border-slate-300 dark:hover:border-slate-700 transition">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-indigo-600 text-white font-bold text-xs">
+        {/* User badge and Logout */}
+        <div className="pt-3 border-t border-slate-200 dark:border-slate-900 mt-2">
+          <div className="flex items-center space-x-2.5 p-2 rounded-xl bg-slate-50 dark:bg-slate-950/40 border border-slate-150 dark:border-slate-850/80 mb-2.5 shadow-3xs hover:border-slate-350 dark:hover:border-slate-700 transition">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-red-700 text-white font-bold text-xs">
               {getInitials(user.name)}
             </div>
             <div className="min-w-0 flex-1">
               <p className="text-xs font-bold text-slate-800 dark:text-white truncate">{user.name}</p>
-              <p className="text-[10px] text-slate-455 dark:text-slate-500 truncate leading-none mt-0.5">{user.email}</p>
+              <p className="text-[9px] text-slate-450 dark:text-slate-500 truncate leading-none mt-0.5">{user.email}</p>
             </div>
           </div>
           <button
             onClick={logout}
-            className="w-full flex items-center justify-center space-x-2 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-900 py-2 text-xs font-bold text-slate-600 dark:text-slate-350 hover:text-slate-900 dark:hover:text-white transition duration-150"
+            className="w-full flex items-center justify-center space-x-2 rounded-xl border border-slate-250 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-900 py-2.5 text-xs font-bold text-slate-600 dark:text-slate-350 hover:text-slate-955 dark:hover:text-white transition"
           >
             <LogOut className="h-3.5 w-3.5" />
             <span>Sign Out</span>
@@ -213,47 +313,106 @@ export default function LayoutShell({ children }: { children: React.ReactNode })
             <div className="absolute right-4 top-4">
               <button
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex h-7 w-7 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-455 hover:text-slate-955 dark:hover:text-white"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-455 hover:text-slate-955 dark:hover:text-white"
               >
                 <X className="h-4.5 w-4.5" />
               </button>
             </div>
 
             {/* Logo */}
-            <div className="flex h-14 items-center px-5 border-b border-slate-200 dark:border-slate-900 bg-slate-50 dark:bg-slate-900/60">
-              <div className="flex items-center space-x-2">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600">
-                  <GraduationCap className="h-4.5 w-4.5 text-white" />
-                </div>
-                <span className="text-base font-extrabold tracking-wider text-slate-900 dark:text-white">EDU<span className="text-indigo-500">LINK</span></span>
+            <div className="flex h-16 items-center px-5 border-b border-slate-200 dark:border-slate-900 bg-slate-50 dark:bg-slate-900/60">
+              <div className="flex items-center">
+                <img 
+                  src="/dit-logo1.png" 
+                  alt="Dr. D. Y. Patil Institute of Technology" 
+                  className="h-10 w-auto object-contain bg-white rounded p-0.5" 
+                />
               </div>
             </div>
 
             {/* Nav */}
-            <nav className="flex-1 space-y-1 px-3 py-4 overflow-y-auto">
-              {navItems.map((item) => {
-                const isActive = pathname === item.href;
-                const Icon = item.icon;
-                return (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`flex items-center space-x-3 rounded-lg px-3.5 py-2.5 text-xs font-bold transition hover:translate-x-1.5 duration-200 ${
-                      isActive ? 'bg-indigo-600 text-white' : 'hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-950 dark:hover:text-white'
-                    }`}
-                  >
-                    <Icon className="h-4.5 w-4.5 shrink-0" />
-                    <span>{item.name}</span>
-                  </Link>
-                );
-              })}
+            <nav className="flex-1 space-y-4 px-3 py-4 overflow-y-auto">
+              
+              {/* Institution Section */}
+              <div className="space-y-1">
+                <p className="px-3.5 text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Institution Links</p>
+                <a
+                  href="https://engg.dypvp.edu.in/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center space-x-3 rounded-lg px-3.5 py-2 text-xs font-bold text-slate-600 dark:text-slate-350 hover:bg-slate-105 hover:text-slate-900"
+                >
+                  <span>Institute Web</span>
+                </a>
+                <a
+                  href="https://engg.dypdpuerp.in/Login.aspx"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center space-x-3 rounded-lg px-3.5 py-2 text-xs font-bold text-slate-600 dark:text-slate-350 hover:bg-slate-105 hover:text-slate-900"
+                >
+                  <span>ERP Portal</span>
+                </a>
+                <a
+                  href="https://engg.dypvp.edu.in/syllabus.aspx"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center space-x-3 rounded-lg px-3.5 py-2 text-xs font-bold text-slate-600 dark:text-slate-350 hover:bg-slate-105 hover:text-slate-900"
+                >
+                  <span>Syllabus</span>
+                </a>
+                <a
+                  href="https://engg.dypvp.edu.in/Acadmic-Calender.aspx"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center space-x-3 rounded-lg px-3.5 py-2 text-xs font-bold text-slate-600 dark:text-slate-350 hover:bg-slate-105 hover:text-slate-900"
+                >
+                  <span>Academic Calendar</span>
+                </a>
+                <a
+                  href="https://engg.dypvp.edu.in/about-t-and-p.aspx"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center space-x-3 rounded-lg px-3.5 py-2 text-xs font-bold text-slate-600 dark:text-slate-350 hover:bg-slate-105 hover:text-slate-900"
+                >
+                  <span>T&P</span>
+                </a>
+                <a
+                  href="https://dpuunitech.org/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center space-x-3 rounded-lg px-3.5 py-2 text-xs font-bold text-slate-600 dark:text-slate-350 hover:bg-slate-105 hover:text-slate-900"
+                >
+                  <span>Incubation</span>
+                </a>
+              </div>
+
+              {/* Portal Section */}
+              <div className="space-y-1">
+                <p className="px-3.5 text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">DIT Prep Console</p>
+                {navItems.map((item) => {
+                  const isActive = pathname === item.href;
+                  const Icon = item.icon;
+                  return (
+                    <Link
+                      key={item.name}
+                      href={item.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`flex items-center space-x-3 rounded-lg px-3.5 py-2.5 text-xs font-bold transition hover:translate-x-1 duration-200 ${
+                        isActive ? 'bg-red-700 text-white' : 'hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-955 dark:hover:text-white'
+                      }`}
+                    >
+                      <Icon className="h-5 w-5 shrink-0" />
+                      <span>{item.name}</span>
+                    </Link>
+                  );
+                })}
+              </div>
             </nav>
 
             {/* Bottom Logout */}
             <div className="p-3 border-t border-slate-200 dark:border-slate-900">
               <div className="flex items-center space-x-2.5 p-2 bg-slate-50 dark:bg-slate-850 rounded-lg mb-2.5 shadow-3xs">
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-indigo-600 text-white font-bold text-xs">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-red-700 text-white font-bold text-xs">
                   {getInitials(user.name)}
                 </div>
                 <div className="min-w-0 flex-1">
@@ -277,51 +436,16 @@ export default function LayoutShell({ children }: { children: React.ReactNode })
       )}
 
       {/* WORKSPACE AREA */}
-      <div className="flex-1 flex flex-col md:pl-60 min-w-0">
-        
-        {/* COMPACT TOP HEADER */}
-        <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center justify-between border-b border-slate-200/60 dark:border-slate-850/80 bg-white/70 dark:bg-slate-950/70 backdrop-blur-md px-4 sm:px-6">
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => setMobileMenuOpen(true)}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 text-slate-655 hover:bg-slate-50 dark:hover:bg-slate-900 md:hidden transition"
-            >
-              <Menu className="h-4.5 w-4.5" />
-            </button>
-            <div className="hidden sm:flex items-center space-x-2 text-[10px] text-slate-400 dark:text-slate-550 font-bold uppercase tracking-wider">
-              <span>EduLink</span>
-              <ChevronRight className="h-3 w-3" />
-              <span className="text-indigo-600 dark:text-indigo-405 font-black">{getPageTitle()}</span>
-            </div>
-          </div>
-
-          <div className="flex items-center space-x-3.5">
-            {/* Quick Department Stats badge (Green dot removed) */}
-            <div className="hidden lg:flex items-center space-x-2 rounded-lg border border-slate-200/50 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 px-2.5 py-1 transition hover:bg-slate-100 dark:hover:bg-slate-800">
-              <span className="text-[10px] font-extrabold text-slate-600 dark:text-slate-450 tracking-wider">
-                {user.profile?.department ? user.profile.department.replace('Engineering', '') : 'Engineering'}
-              </span>
-            </div>
-
-            {/* Toggle Theme Button */}
-            <button
-              onClick={toggleTheme}
-              className="flex h-8.5 w-8.5 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-450 hover:bg-slate-55 dark:hover:bg-slate-900 hover:text-slate-800 dark:hover:text-white transition-all duration-200 hover:scale-105"
-              title="Toggle Theme"
-            >
-              {theme === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
-            </button>
-
-            {/* Notifications button */}
-            <button className="relative flex h-8.5 w-8.5 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-450 hover:bg-slate-55 dark:hover:bg-slate-900 transition-all duration-200 hover:scale-105">
-              <Bell className="h-4 w-4" />
-              <span className="absolute right-2.5 top-2.5 h-1 w-1 rounded-full bg-indigo-600 animate-pulse"></span>
-            </button>
-          </div>
-        </header>
+      <div className="flex-1 flex flex-col md:pl-[17rem] md:pr-4 lg:pr-8 min-w-0">
+        {/* Breadcrumb banner */}
+        <div className="hidden sm:flex items-center space-x-2 text-[10px] text-slate-400 dark:text-slate-500 font-bold uppercase tracking-wider px-6 lg:px-8 py-2 bg-slate-50 dark:bg-slate-950/20 border-b border-slate-100 dark:border-slate-900">
+          <span>DYP DPU Campus Portal</span>
+          <ChevronRight className="h-3 w-3" />
+          <span className="text-red-700 dark:text-red-500 font-black">{getPageTitle()}</span>
+        </div>
 
         {/* WORKSPACE CONTENT */}
-        <main className="flex-1 flex flex-col pb-10 overflow-y-auto px-4 sm:px-6 py-4">
+        <main className="flex-1 flex flex-col pb-10 overflow-y-auto px-4 sm:px-6 lg:px-8 py-6">
           {children}
         </main>
       </div>

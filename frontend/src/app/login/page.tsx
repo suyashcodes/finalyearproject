@@ -24,21 +24,21 @@ export default function Login() {
   return (
     <div className="relative flex flex-1 items-center justify-center overflow-hidden bg-slate-50 dark:bg-[#0a0f1d] px-4 py-12 sm:px-6 lg:px-8 font-sans transition-colors duration-300">
       {/* Background Decorative Gradients */}
-      <div className="absolute top-[-20%] left-[-10%] h-[600px] w-[600px] rounded-full bg-gradient-to-tr from-blue-600/10 to-purple-600/10 dark:from-blue-600/20 dark:to-purple-600/20 blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-[-20%] right-[-10%] h-[600px] w-[600px] rounded-full bg-gradient-to-tr from-teal-500/5 to-indigo-600/10 dark:from-teal-500/10 dark:to-indigo-600/20 blur-[120px] pointer-events-none" />
+      <div className="absolute top-[-20%] left-[-10%] h-[600px] w-[600px] rounded-full bg-gradient-to-tr from-red-600/10 to-rose-600/10 dark:from-red-600/20 dark:to-rose-600/20 blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-[-20%] right-[-10%] h-[600px] w-[600px] rounded-full bg-gradient-to-tr from-rose-500/5 to-red-600/10 dark:from-rose-500/10 dark:to-red-600/20 blur-[120px] pointer-events-none" />
 
       <div className="relative w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-8 items-center z-10">
         {/* Left Side: Brand Value Presentation */}
         <div className="text-left space-y-8 pr-0 md:pr-8 hidden md:block">
-          <div className="flex items-center space-x-3 text-blue-600 dark:text-blue-400 font-semibold tracking-wider text-sm uppercase">
+          <div className="flex items-center space-x-3 text-red-600 dark:text-red-400 font-semibold tracking-wider text-sm uppercase">
             <Compass className="h-6 w-6 animate-pulse" />
-            <span>EduLink Platform</span>
+            <span>DYP DPU Campus Portal</span>
           </div>
 
           <div className="space-y-4">
             <h1 className="text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
               Elevate Your <br />
-              <span className="bg-gradient-to-r from-blue-600 via-indigo-500 to-purple-600 dark:from-blue-400 dark:via-indigo-300 dark:to-purple-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-red-700 via-red-600 to-rose-600 dark:from-red-500 dark:via-red-400 dark:to-rose-400 bg-clip-text text-transparent">
                 Placement Journey
               </span>
             </h1>

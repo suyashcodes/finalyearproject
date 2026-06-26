@@ -2,8 +2,35 @@
 
 @theme {
   --font-sans: 'Inter', system-ui, sans-serif;
-  --color-brand-primary: #4f46e5;
-  --color-brand-secondary: #06b6d4;
+  --color-brand-primary: #a81d1d;
+  --color-brand-secondary: #dc2626;
+
+  /* Re-theme indigo to red for instant visual consistency */
+  --color-indigo-50: #fef2f2;
+  --color-indigo-100: #fee2e2;
+  --color-indigo-200: #fecaca;
+  --color-indigo-300: #fca5a5;
+  --color-indigo-400: #f87171;
+  --color-indigo-500: #ef4444;
+  --color-indigo-550: #dc2626;
+  --color-indigo-600: #dc2626;
+  --color-indigo-700: #b91c1c;
+  --color-indigo-800: #991b1b;
+  --color-indigo-900: #7f1d1d;
+  --color-indigo-950: #450a0a;
+
+  /* Re-theme blue to red for instant visual consistency */
+  --color-blue-50: #fef2f2;
+  --color-blue-100: #fee2e2;
+  --color-blue-200: #fecaca;
+  --color-blue-300: #fca5a5;
+  --color-blue-400: #f87171;
+  --color-blue-500: #ef4444;
+  --color-blue-600: #dc2626;
+  --color-blue-700: #b91c1c;
+  --color-blue-800: #991b1b;
+  --color-blue-900: #7f1d1d;
+  --color-blue-950: #450a0a;
 }
 
 /* Custom class-based dark mode variant for Tailwind v4 */

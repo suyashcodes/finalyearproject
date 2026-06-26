@@ -9,8 +9,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'EduLink - AI-Powered Resource Discovery & Placement Prep',
-  description: 'AI-powered campus resource search, resume improvement analysis, and custom mock interviews.',
+  title: 'Dr. D. Y. Patil Institute of Technology - Placement & Resource Portal',
+  description: 'Official DYP DPU campus resource discovery, resume analysis, and mock placement interviews portal.',
 };
 
 export default function RootLayout({
